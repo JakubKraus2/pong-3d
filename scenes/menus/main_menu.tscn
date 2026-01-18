@@ -1,0 +1,198 @@
+[gd_scene load_steps=10 format=3 uid="uid://ctoglke6s1d0t"]
+
+[ext_resource type="Script" uid="uid://neeq46ies718" path="res://scripts/menus/main_menu.gd" id="1_imvie"]
+[ext_resource type="Texture2D" uid="uid://dduksnuhcb7er" path="res://assets/menus/cover.png" id="1_xqga4"]
+[ext_resource type="Texture2D" uid="uid://bqg44skfrt2cp" path="res://assets/menus/button_normal.png" id="2_2o76q"]
+[ext_resource type="Texture2D" uid="uid://cv58yjotsktg0" path="res://assets/menus/button_hover.png" id="3_6bivr"]
+[ext_resource type="FontFile" uid="uid://dwwkmc0h163hr" path="res://assets/Mystery Font.ttf" id="4_6bivr"]
+[ext_resource type="PackedScene" uid="uid://bmdqhvlrydgk3" path="res://scenes/menus/controls_menu.tscn" id="6_ng0o5"]
+[ext_resource type="AudioStream" uid="uid://sfsee7siyxfs" path="res://assets/sounds/menu_hover.wav" id="7_8r73w"]
+
+[sub_resource type="Gradient" id="Gradient_xqga4"]
+offsets = PackedFloat32Array(0.42, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.70980394, 0.16862746, 0.22745098, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ovrgc"]
+gradient = SubResource("Gradient_xqga4")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 0)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_imvie")
+
+[node name="Bcg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ovrgc")
+
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -247.5
+offset_top = -207.5
+offset_right = 247.5
+offset_bottom = 207.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xqga4")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -168.0
+offset_right = 178.0
+offset_bottom = -32.0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="PvPButton" type="TextureButton" parent="ButtonContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_2o76q")
+texture_hover = ExtResource("3_6bivr")
+
+[node name="Label" type="Label" parent="ButtonContainer/PvPButton"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 10.0
+offset_right = 345.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("4_6bivr")
+theme_override_font_sizes/font_size = 64
+text = "vs player"
+
+[node name="PvAIButton" type="TextureButton" parent="ButtonContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_2o76q")
+texture_hover = ExtResource("3_6bivr")
+
+[node name="Label" type="Label" parent="ButtonContainer/PvAIButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 46.0
+offset_right = 232.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("4_6bivr")
+theme_override_font_sizes/font_size = 64
+text = "vs AI"
+
+[node name="ControlsButton" type="TextureButton" parent="ButtonContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_2o76q")
+texture_hover = ExtResource("3_6bivr")
+
+[node name="Label" type="Label" parent="ButtonContainer/ControlsButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 31.0
+offset_right = 291.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("4_6bivr")
+theme_override_font_sizes/font_size = 64
+text = "controls"
+
+[node name="QuitButton" type="TextureButton" parent="ButtonContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_2o76q")
+texture_hover = ExtResource("3_6bivr")
+
+[node name="Label" type="Label" parent="ButtonContainer/QuitButton"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 59.0
+offset_right = 198.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_6bivr")
+theme_override_font_sizes/font_size = 64
+text = "quit"
+
+[node name="ControlsMenu" parent="." instance=ExtResource("6_ng0o5")]
+layout_mode = 1
+
+[node name="VarContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -187.0
+offset_top = -78.0
+offset_right = 60.0
+offset_bottom = 23.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+theme_override_constants/separation = 48
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VarContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="VarContainer/VBoxContainer"]
+layout_mode = 2
+text = "Ball Speed: "
+
+[node name="Label2" type="Label" parent="VarContainer/VBoxContainer"]
+layout_mode = 2
+text = "Score to win: "
+
+[node name="Label3" type="Label" parent="VarContainer/VBoxContainer"]
+layout_mode = 2
+text = "Enemy Speed: "
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VarContainer"]
+layout_mode = 2
+
+[node name="BallSpeedPicker" type="SpinBox" parent="VarContainer/VBoxContainer2"]
+layout_mode = 2
+min_value = 1.0
+step = 0.1
+value = 8.0
+
+[node name="ScoreToWinPicker" type="SpinBox" parent="VarContainer/VBoxContainer2"]
+layout_mode = 2
+min_value = 1.0
+value = 3.0
+
+[node name="EnemySpeedPicker" type="SpinBox" parent="VarContainer/VBoxContainer2"]
+layout_mode = 2
+min_value = 1.0
+step = 0.1
+value = 5.0
+
+[node name="HoverAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_8r73w")
+
+[connection signal="mouse_entered" from="ButtonContainer/PvPButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="ButtonContainer/PvPButton" to="." method="_on_pv_p_button_pressed"]
+[connection signal="mouse_entered" from="ButtonContainer/PvAIButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="ButtonContainer/PvAIButton" to="." method="_on_pv_ai_button_pressed"]
+[connection signal="mouse_entered" from="ButtonContainer/ControlsButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="ButtonContainer/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="mouse_entered" from="ButtonContainer/QuitButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="value_changed" from="VarContainer/VBoxContainer2/BallSpeedPicker" to="." method="_on_ball_speed_picker_value_changed"]
+[connection signal="value_changed" from="VarContainer/VBoxContainer2/ScoreToWinPicker" to="." method="_on_score_to_win_picker_value_changed"]
+[connection signal="value_changed" from="VarContainer/VBoxContainer2/EnemySpeedPicker" to="." method="_on_enemy_speed_picker_value_changed"]

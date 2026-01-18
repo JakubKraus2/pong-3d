@@ -1,0 +1,111 @@
+[gd_scene load_steps=12 format=3 uid="uid://cjjr4niw8o8o8"]
+
+[ext_resource type="PackedScene" uid="uid://q22fci31au3j" path="res://scenes/levels/arena_mesh.tscn" id="1_up06a"]
+[ext_resource type="PackedScene" uid="uid://ck2o082p5sb8x" path="res://scenes/ball.tscn" id="2_ol1bn"]
+[ext_resource type="PackedScene" uid="uid://cb2re3uydfkcr" path="res://scenes/player.tscn" id="3_qf3p1"]
+[ext_resource type="PackedScene" uid="uid://1j33bu370ogk" path="res://scenes/menus/esc_menu.tscn" id="4_ol1bn"]
+[ext_resource type="PackedScene" uid="uid://bbtuyhsymb0u6" path="res://scenes/goal_area.tscn" id="5_dfupv"]
+[ext_resource type="PackedScene" uid="uid://enosd3620gyx" path="res://scenes/score.tscn" id="6_xrrw7"]
+[ext_resource type="PackedScene" uid="uid://bengoxnr606j4" path="res://scenes/menus/winning_screen.tscn" id="7_xrrw7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fr1um"]
+
+[sub_resource type="Sky" id="Sky_dfupv"]
+sky_material = SubResource("ProceduralSkyMaterial_fr1um")
+
+[sub_resource type="Environment" id="Environment_fr1um"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.2
+sky = SubResource("Sky_dfupv")
+tonemap_exposure = 2.0
+adjustment_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu5m8"]
+size = Vector3(14, 9, 1)
+
+[node name="PvPArena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fr1um")
+
+[node name="arena" parent="." instance=ExtResource("1_up06a")]
+
+[node name="GoalArea" parent="." node_paths=PackedStringArray("score", "score_owner") instance=ExtResource("5_dfupv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 16)
+score = NodePath("Score")
+score_owner = NodePath("../SplitScreen/HBoxContainer/SubViewportContainer2/SubViewport2/P2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalArea"]
+shape = SubResource("BoxShape3D_nu5m8")
+
+[node name="Score" parent="GoalArea" instance=ExtResource("6_xrrw7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32)
+
+[node name="GoalArea2" parent="." node_paths=PackedStringArray("score", "score_owner") instance=ExtResource("5_dfupv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -16)
+score = NodePath("Score")
+score_owner = NodePath("../SplitScreen/HBoxContainer/SubViewportContainer/SubViewport/P1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalArea2"]
+shape = SubResource("BoxShape3D_nu5m8")
+
+[node name="Score" parent="GoalArea2" instance=ExtResource("6_xrrw7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
+
+[node name="Ball" parent="." instance=ExtResource("2_ol1bn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="SplitScreen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SplitScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="SplitScreen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SplitScreen/HBoxContainer/SubViewportContainer"]
+handle_input_locally = false
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
+size = Vector2i(320, 360)
+render_target_update_mode = 4
+
+[node name="P1" parent="SplitScreen/HBoxContainer/SubViewportContainer/SubViewport" instance=ExtResource("3_qf3p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="SplitScreen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport2" type="SubViewport" parent="SplitScreen/HBoxContainer/SubViewportContainer2"]
+handle_input_locally = false
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
+size = Vector2i(320, 360)
+render_target_update_mode = 4
+
+[node name="P2" parent="SplitScreen/HBoxContainer/SubViewportContainer2/SubViewport2" instance=ExtResource("3_qf3p1")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -12)
+move_left_action = "p2_right"
+move_right_action = "p2_left"
+swing_action = "p2_swing"
+
+[node name="EscMenu" parent="." instance=ExtResource("4_ol1bn")]
+
+[node name="WinningScreen" parent="." instance=ExtResource("7_xrrw7")]

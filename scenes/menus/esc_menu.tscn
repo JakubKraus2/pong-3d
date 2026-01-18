@@ -1,0 +1,140 @@
+[gd_scene load_steps=9 format=3 uid="uid://1j33bu370ogk"]
+
+[ext_resource type="Script" uid="uid://di4ulrbqaepbe" path="res://scripts/menus/esc_menu.gd" id="1_7tle0"]
+[ext_resource type="Texture2D" uid="uid://bqg44skfrt2cp" path="res://assets/menus/button_normal.png" id="1_33ru7"]
+[ext_resource type="Texture2D" uid="uid://cv58yjotsktg0" path="res://assets/menus/button_hover.png" id="2_7tle0"]
+[ext_resource type="FontFile" uid="uid://dwwkmc0h163hr" path="res://assets/Mystery Font.ttf" id="3_8i3vv"]
+[ext_resource type="PackedScene" uid="uid://bmdqhvlrydgk3" path="res://scenes/menus/controls_menu.tscn" id="5_8i3vv"]
+[ext_resource type="AudioStream" uid="uid://sfsee7siyxfs" path="res://assets/sounds/menu_hover.wav" id="6_5iftc"]
+
+[sub_resource type="Gradient" id="Gradient_cfye1"]
+offsets = PackedFloat32Array(0.82666665, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ejmbg"]
+gradient = SubResource("Gradient_cfye1")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[node name="EscMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -160.0
+offset_right = 140.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_7tle0")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ejmbg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="ResumeButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("1_33ru7")
+texture_hover = ExtResource("2_7tle0")
+
+[node name="Label" type="Label" parent="VBoxContainer/ResumeButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 39.0
+offset_right = 254.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_8i3vv")
+theme_override_font_sizes/font_size = 64
+text = "resume"
+
+[node name="ControlsButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("1_33ru7")
+texture_hover = ExtResource("2_7tle0")
+
+[node name="Label" type="Label" parent="VBoxContainer/ControlsButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 31.0
+offset_right = 291.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("3_8i3vv")
+theme_override_font_sizes/font_size = 64
+text = "controls"
+
+[node name="ToMenuButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("1_33ru7")
+texture_hover = ExtResource("2_7tle0")
+
+[node name="Label" type="Label" parent="VBoxContainer/ToMenuButton"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 18.0
+offset_right = 325.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_8i3vv")
+theme_override_font_sizes/font_size = 64
+text = "main menu"
+
+[node name="QuitButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("1_33ru7")
+texture_hover = ExtResource("2_7tle0")
+
+[node name="Label" type="Label" parent="VBoxContainer/QuitButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 59.0
+offset_right = 198.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_8i3vv")
+theme_override_font_sizes/font_size = 64
+text = "quit"
+
+[node name="ControlsMenu" parent="." instance=ExtResource("5_8i3vv")]
+layout_mode = 1
+
+[node name="HoverAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_5iftc")
+
+[connection signal="mouse_entered" from="VBoxContainer/ResumeButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/ControlsButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/ToMenuButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/ToMenuButton" to="." method="_on_to_menu_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/QuitButton" to="." method="_on_button_hover"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

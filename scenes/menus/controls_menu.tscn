@@ -1,0 +1,176 @@
+[gd_scene load_steps=8 format=3 uid="uid://bmdqhvlrydgk3"]
+
+[ext_resource type="Script" uid="uid://dvphi2r3lnc2v" path="res://scripts/menus/controls_menu.gd" id="1_b7qdo"]
+[ext_resource type="Texture2D" uid="uid://bqg44skfrt2cp" path="res://assets/menus/button_normal.png" id="2_755da"]
+[ext_resource type="Texture2D" uid="uid://cv58yjotsktg0" path="res://assets/menus/button_hover.png" id="3_lgwst"]
+[ext_resource type="FontFile" uid="uid://dwwkmc0h163hr" path="res://assets/Mystery Font.ttf" id="4_8vgq0"]
+[ext_resource type="AudioStream" uid="uid://sfsee7siyxfs" path="res://assets/sounds/menu_hover.wav" id="5_755da"]
+
+[sub_resource type="Gradient" id="Gradient_imvie"]
+offsets = PackedFloat32Array(0.8, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ng0o5"]
+gradient = SubResource("Gradient_imvie")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[node name="ControlsMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -160.0
+offset_right = 140.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b7qdo")
+
+[node name="Bcg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ng0o5")
+
+[node name="VBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -125.0
+offset_right = 119.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="VBoxContainer2/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "P1 move left:"
+
+[node name="Label2" type="Label" parent="VBoxContainer2/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "P1 move right:"
+
+[node name="Label3" type="Label" parent="VBoxContainer2/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "P1 move swing:"
+
+[node name="Label4" type="Label" parent="VBoxContainer2/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "P2 move left:"
+
+[node name="Label5" type="Label" parent="VBoxContainer2/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "P2 move right:"
+
+[node name="Label6" type="Label" parent="VBoxContainer2/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "P2 move swing:"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="VBoxContainer2/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "A"
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer2/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "D"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="VBoxContainer2/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "SPACE"
+horizontal_alignment = 2
+
+[node name="Label4" type="Label" parent="VBoxContainer2/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "Left arrow"
+horizontal_alignment = 2
+
+[node name="Label5" type="Label" parent="VBoxContainer2/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "Right arrow"
+horizontal_alignment = 2
+
+[node name="Label6" type="Label" parent="VBoxContainer2/VBoxContainer2"]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "Right Enter"
+horizontal_alignment = 2
+
+[node name="CloseButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -50.0
+offset_right = 112.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+texture_normal = ExtResource("2_755da")
+texture_hover = ExtResource("3_lgwst")
+
+[node name="Label" type="Label" parent="CloseButton"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 53.333336
+offset_right = 219.33334
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_8vgq0")
+theme_override_font_sizes/font_size = 64
+text = "close"
+
+[node name="HoverAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_755da")
+
+[connection signal="mouse_entered" from="CloseButton" to="." method="_on_close_button_mouse_entered"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

@@ -1,0 +1,124 @@
+[gd_scene load_steps=20 format=3 uid="uid://ck2o082p5sb8x"]
+
+[ext_resource type="Script" uid="uid://cp13j27bcq0pn" path="res://scripts/ball.gd" id="1_7s4qf"]
+[ext_resource type="Texture2D" uid="uid://d1dag4ipx6krk" path="res://assets/textures/fire_particle.png" id="2_cxlvu"]
+[ext_resource type="PackedScene" uid="uid://cwm3ygjscfs3b" path="res://scenes/trauma_causer.tscn" id="3_f7cbr"]
+[ext_resource type="AudioStream" uid="uid://bi4tlh78yh45s" path="res://assets/sounds/ball_wall_hit.wav" id="4_4dx81"]
+[ext_resource type="AudioStream" uid="uid://dbe1vwv0doktb" path="res://assets/sounds/ball_hit_goal.wav" id="5_eew57"]
+[ext_resource type="AudioStream" uid="uid://dbiry3xr2213v" path="res://assets/sounds/fire_loop.ogg" id="6_jj7gd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n1dj2"]
+radius = 0.25
+
+[sub_resource type="Gradient" id="Gradient_f7cbr"]
+offsets = PackedFloat32Array(0.28301886, 0.6509434, 1)
+colors = PackedColorArray(0.5333242, 1.0949746e-06, 2.8878452e-07, 1, 0.8509804, 0.4117647, 0, 0.23529412, 0.81960785, 0.5647059, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cxlvu"]
+gradient = SubResource("Gradient_f7cbr")
+
+[sub_resource type="Curve" id="Curve_eew57"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.394508, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f7cbr"]
+curve = SubResource("Curve_eew57")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fwo8l"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 1.0
+gravity = Vector3(0, 5, 0)
+radial_accel_min = -1.0000023
+radial_accel_max = 0.99999774
+scale_curve = SubResource("CurveTexture_f7cbr")
+color_ramp = SubResource("GradientTexture1D_cxlvu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dx81"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_cxlvu")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_iijjg"]
+material = SubResource("StandardMaterial3D_4dx81")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_4dx81"]
+offsets = PackedFloat32Array(0.46226415, 0.8396226, 1)
+colors = PackedColorArray(0.5333242, 1.0949746e-06, 2.8878452e-07, 1, 0.8509804, 0.4117647, 0, 0.23529412, 0.81960785, 0.5647059, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eew57"]
+gradient = SubResource("Gradient_4dx81")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jj7gd"]
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_max = 5.0
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 4.9999976
+color_ramp = SubResource("GradientTexture1D_eew57")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4dx81"]
+radius = 40.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_eew57"]
+random_pitch = 1.2
+streams_count = 1
+stream_0/stream = ExtResource("4_4dx81")
+
+[node name="Ball" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 12
+script = ExtResource("1_7s4qf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_n1dj2")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+amount = 32
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_fwo8l")
+draw_pass_1 = SubResource("QuadMesh_iijjg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(0.71095514, 0.44658387, 0.21800691, 1)
+
+[node name="ExplodeParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 64
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_jj7gd")
+draw_pass_1 = SubResource("QuadMesh_iijjg")
+
+[node name="TraumaCauser" parent="." instance=ExtResource("3_f7cbr")]
+trauma_amount = 0.8
+trauma_reduction_rate = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TraumaCauser"]
+shape = SubResource("SphereShape3D_4dx81")
+
+[node name="WallHitAudio" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_eew57")
+max_distance = 40.0
+
+[node name="GoalHitAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_eew57")
+
+[node name="AudioFire" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_jj7gd")
+volume_db = -11.0
+max_db = -5.0
+pitch_scale = 1.5
+autoplay = true

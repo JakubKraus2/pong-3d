@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbtuyhsymb0u6"]
+
+[ext_resource type="Script" uid="uid://uds8iysgg6io" path="res://scripts/goal_area.gd" id="1_bfgo0"]
+
+[node name="GoalArea" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_bfgo0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

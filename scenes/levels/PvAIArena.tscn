@@ -1,0 +1,69 @@
+[gd_scene load_steps=13 format=3 uid="uid://clnlff1s7ty8b"]
+
+[ext_resource type="PackedScene" uid="uid://q22fci31au3j" path="res://scenes/levels/arena_mesh.tscn" id="1_c2sd5"]
+[ext_resource type="PackedScene" uid="uid://ck2o082p5sb8x" path="res://scenes/ball.tscn" id="2_2v732"]
+[ext_resource type="PackedScene" uid="uid://cb2re3uydfkcr" path="res://scenes/player.tscn" id="3_t45ms"]
+[ext_resource type="PackedScene" uid="uid://s53mq3egl2vm" path="res://scenes/enemy.tscn" id="4_q1rhe"]
+[ext_resource type="PackedScene" uid="uid://1j33bu370ogk" path="res://scenes/menus/esc_menu.tscn" id="5_2v732"]
+[ext_resource type="PackedScene" uid="uid://bbtuyhsymb0u6" path="res://scenes/goal_area.tscn" id="6_q1rhe"]
+[ext_resource type="PackedScene" uid="uid://enosd3620gyx" path="res://scenes/score.tscn" id="7_rtio6"]
+[ext_resource type="PackedScene" uid="uid://bengoxnr606j4" path="res://scenes/menus/winning_screen.tscn" id="8_rtio6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lin7h"]
+
+[sub_resource type="Sky" id="Sky_v45ci"]
+sky_material = SubResource("ProceduralSkyMaterial_lin7h")
+
+[sub_resource type="Environment" id="Environment_t8tg6"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.2
+sky = SubResource("Sky_v45ci")
+tonemap_exposure = 2.0
+adjustment_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v27sv"]
+size = Vector3(14, 9, 1)
+
+[node name="PvAIArena" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_t8tg6")
+
+[node name="arena" parent="." instance=ExtResource("1_c2sd5")]
+
+[node name="GoalArea" parent="." node_paths=PackedStringArray("score", "score_owner") instance=ExtResource("6_q1rhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 16)
+score = NodePath("Score")
+score_owner = NodePath("../AI")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalArea"]
+shape = SubResource("BoxShape3D_v27sv")
+
+[node name="Score" parent="GoalArea" instance=ExtResource("7_rtio6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32)
+
+[node name="GoalArea2" parent="." node_paths=PackedStringArray("score", "score_owner") instance=ExtResource("6_q1rhe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -16)
+score = NodePath("Score")
+score_owner = NodePath("../Player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalArea2"]
+shape = SubResource("BoxShape3D_v27sv")
+
+[node name="Score" parent="GoalArea2" instance=ExtResource("7_rtio6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
+
+[node name="Player" parent="." instance=ExtResource("3_t45ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="AI" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("4_q1rhe")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -12)
+ball = NodePath("../Ball")
+
+[node name="Ball" parent="." instance=ExtResource("2_2v732")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="EscMenu" parent="." instance=ExtResource("5_2v732")]
+
+[node name="WinningScreen" parent="." instance=ExtResource("8_rtio6")]
